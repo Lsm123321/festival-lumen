@@ -407,13 +407,17 @@ export async function createApp({ origin, dataDir = path.join(homedir(), '.lumen
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.LUMEN_PORT ?? 4190);
+  // 默认只监听回环；容器内由反向代理访问时才显式放开。
+  const host = process.env.LUMEN_HOST ?? '127.0.0.1';
   const origin = process.env.LUMEN_ORIGIN ?? `http://127.0.0.1:${port}`;
+  if (host !== '127.0.0.1' && !['0.0.0.0', '::'].includes(host)) throw Error('LUMEN_HOST 只能是回环、0.0.0.0 或 ::');
+  if (host !== '127.0.0.1' && !origin.startsWith('https://')) throw Error('非回环监听必须配置 HTTPS LUMEN_ORIGIN');
   const setLocalAdminPassword = process.argv[2] === '--set-local-admin-password';
   const server = await createApp({ origin, dataDir: process.env.LUMEN_DATA_DIR, adminPassword: process.env.LUMEN_ADMIN_PASSWORD, adminUsername: process.env.LUMEN_ADMIN_USERNAME, unlockAt: process.env.LUMEN_UNLOCK_AT, setLocalAdminPassword });
   if (setLocalAdminPassword) {
     await new Promise(resolve => server.close(() => resolve()));
     console.log('本机管理员密码已设置');
   } else {
-    server.listen(port, '127.0.0.1', () => console.log(`Lumen listening on 127.0.0.1:${port}; origin ${origin}`));
+    server.listen(port, host, () => console.log(`Lumen listening on ${host}:${port}; origin ${origin}`));
   }
 }
