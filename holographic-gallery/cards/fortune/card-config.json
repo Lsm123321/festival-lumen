@@ -1,0 +1,18 @@
+{
+  "title": "LUCKY SPIN",
+  "subtitle": "幸运时刻",
+  "edition": "NO. 002",
+  "collection": "节日全息典藏",
+  "description": "灯亮的时候，好运刚刚转到",
+  "appearance": {
+    "finish": "pearl"
+  },
+  "parameters": {
+    "subjectScale": 1,
+    "subjectDepth": 0.42,
+    "backgroundDepth": -0.29,
+    "effectsScale": 1,
+    "effectsDepth": 0.66,
+    "foil": 0.46
+  }
+}

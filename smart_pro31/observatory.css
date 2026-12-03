@@ -1,0 +1,183 @@
+@charset "UTF-8";
+:root {
+  color-scheme: dark;
+  --night: #080b16;
+  --paper: #f6eee4;
+  --candle: #efcfa7;
+  --rose: #dca4b8;
+  --muted: #aaa8b8;
+  --rule: rgb(238 224 206 / 18%);
+  --script: 'Ma Shan Zheng', 'STKaiti', 'KaiTi', cursive;
+  --serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --side: clamp(1.25rem, 5.5%, 5rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-block-start: 1rem; }
+body { margin: 0; background: radial-gradient(ellipse at 72% 28%, #252038 0, transparent 52%), var(--night); color: var(--paper); font: 400 1rem/1.6 var(--sans); }
+h1, h2, p, figure { margin: 0; }
+button, input, textarea { font: inherit; }
+button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .45rem .75rem; border: 1px solid transparent; border-radius: .35rem; background: transparent; color: inherit; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible, a:focus-visible, :is(input,textarea,[tabindex]):focus-visible { outline: 2px solid var(--candle); outline-offset: 3px; }
+[hidden] { display: none !important; }
+svg { display: block; width: 1.15rem; height: 1.15rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { position: fixed; top: 1rem; left: 1rem; z-index: 12; padding: .6rem 1rem; background: var(--paper); color: var(--night); }
+#starfield, .particle-fallback { position: fixed; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; background: transparent; pointer-events: none; }
+.wrap { position: relative; margin-inline-start: max(var(--side), env(safe-area-inset-left)); margin-inline-end: max(var(--side), env(safe-area-inset-right)); }
+.masthead { position: relative; z-index: 3; padding-block-start: env(safe-area-inset-top); border-bottom: 1px solid var(--rule); background: linear-gradient(90deg, rgb(8 11 22 / 24%), rgb(25 20 36 / 40%)); backdrop-filter: blur(14px); }
+.masthead-inner { min-height: 4.6rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.card-mark, .utilities, .scene-tools, .mode-switch, .ritual-line, .ritual-actions, .photo-navigation { display: flex; align-items: center; }
+.card-mark { gap: .6rem; color: #e4d6c7; font: 400 1rem/1.4 var(--serif); }
+.card-mark svg { width: 1.4rem; height: 1.4rem; color: var(--candle); }
+.utilities, .scene-tools { gap: .5rem; }
+.subtle, .icon-button, .mode-switch button { color: var(--muted); font-size: .875rem; }
+.icon-button { position: relative; width: 44px; height: 44px; padding: .625rem; }
+.sound[aria-pressed=true]::after { content: ''; position: absolute; left: 50%; top: 9px; height: 25px; border-left: 2px solid currentColor; transform: rotate(-43deg); box-shadow: 1px 0 var(--night); }
+@media (hover:hover) { :is(.icon-button,.subtle,.mode-switch button):hover:not(:disabled) { background: rgb(255 255 255 / 7%); color: var(--paper); } }
+
+/* 问候和按钮共用左栏，右栏的真实尺寸交给场景的 ResizeObserver。 */
+.experience { position: relative; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: 1fr auto 1fr auto; grid-template-areas: 'greet stage' 'greet stage' 'wish stage' 'tools tools'; align-items: center; min-height: min(48rem, calc(90svh - 4.6rem)); padding-block: 2rem 1.5rem; column-gap: 1rem; }
+.greeting { grid-area: greet; align-self: end; min-width: 0; padding-block: 1rem 0; }
+.eyebrow { display: flex; align-items: center; gap: .8rem; color: var(--muted); font-size: .63rem; letter-spacing: .24em; line-height: 1.5; animation: arrive .8s .08s var(--ease) both; }
+.eyebrow::before { content: ''; width: 2.2rem; border-top: 1px solid var(--candle); opacity: .65; }
+h1 { margin-top: .65rem; font: 400 6.7rem/1.05 var(--script); letter-spacing: .025em; overflow-wrap: anywhere; animation: arrive .9s .18s var(--ease) both; }
+h1 > span { display: block; }
+.salutation { position: relative; width: fit-content; margin-top: .12em; color: var(--paper); text-shadow: 0 .06em .7em rgb(239 207 167 / 16%); }
+.salutation::after { content: attr(data-text); position: absolute; inset: 0; color: transparent; -webkit-text-stroke: .35px rgb(239 207 167 / 48%); transform: translate(.025em,.018em); pointer-events: none; }
+.hand-note { margin: .65rem 0 0 .35rem; color: var(--rose); font: 400 1.55rem/1.5 var(--script); letter-spacing: .09em; transform: rotate(-2deg); transform-origin: left; overflow-wrap: anywhere; animation: arrive .9s .32s var(--ease) both; }
+#dedication-message { margin: 1.65rem 0 0 .35rem; padding-left: 1rem; border-left: 1px solid var(--rule); max-width: 22em; font-size: .95rem; line-height: 1.95; color: #d2cdd0; white-space: pre-line; overflow-wrap: anywhere; text-wrap: pretty; animation: arrive .9s .44s var(--ease) both; }
+.stage { position: relative; grid-area: stage; align-self: center; min-width: 0; height: clamp(19rem, 58svh, 38rem); }
+.scene-canvas, .scene-canvas canvas { display: block; width: 100%; height: 100%; background: transparent; }
+.scene-canvas { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; }
+.scene-canvas.dragging { cursor: grabbing; }
+.scene-canvas:focus-visible { outline-offset: -4px; }
+.countdown-digits { position: absolute; inset: 0 0 auto; width: 100%; height: var(--countdown-space, 34%); pointer-events: none; }
+#experience[data-mode='countdown'] .stage:has(.countdown-digits:not([hidden])) .scene-canvas { inset-block-start: var(--countdown-space); height: auto; max-height: none; margin-block: 0; }
+.wish-area { grid-area: wish; align-self: start; padding-top: 1.75rem; min-width: 0; }
+.primary { min-height: 50px; padding-inline: 1.4rem; border-radius: 999px; background: var(--candle); color: #2c211a; font-weight: 600; box-shadow: 0 .5rem 1.8rem rgb(239 207 167 / 9%); transition: transform .3s var(--ease), background .2s, box-shadow .3s var(--ease); }
+.primary svg { width: 1.25rem; height: 1.25rem; }
+@media (hover:hover) { .primary:hover:not(:disabled) { background: #ffe2bf; transform: translateY(-2px); box-shadow: 0 .7rem 2rem rgb(239 207 167 / 16%); } }
+.primary:active:not(:disabled) { transform: translateY(0) scale(.98); }
+.wish-area:has(#ritual-controls:not([hidden])) #make-wish { display: none; }
+.scene-tools { grid-area: tools; justify-self: end; flex-wrap: wrap; justify-content: center; margin-top: .6rem; }
+.mode-switch { padding: .18rem; border: 1px solid var(--rule); border-radius: 999px; background: rgb(15 16 28 / 38%); backdrop-filter: blur(10px); }
+.mode-switch button { position: relative; border-radius: 999px; }
+.mode-switch button[aria-pressed=true] { color: var(--paper); background: rgb(239 207 167 / 10%); }
+.mode-switch button[aria-pressed=true]::after { display: none; }
+#gesture-toggle[aria-pressed=true] { color: var(--candle); }
+.scene-loader { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .7rem; padding: 1rem; text-align: center; font-size: .875rem; color: var(--muted); }
+.scene-loader.is-error > span { max-width: 26em; }
+#reload-scene { border-color: var(--rule); }
+.floating-wishes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.floating-wish { position: absolute; max-width: 55%; min-height: 0; padding: .25rem .6rem; background: rgb(13 16 25 / 70%); color: #ebdbca; font-size: .75rem; overflow-wrap: anywhere; pointer-events: auto; animation: drift 7s ease-out both; }
+.gesture-pointer { position: absolute; width: 24px; height: 24px; border: 1px solid var(--candle); border-radius: 50%; transform: translate(-50%,-50%); pointer-events: none; }
+.camera-preview { position: absolute; top: .5rem; right: .5rem; width: min(9rem, 40%); aspect-ratio: 4/3; background: var(--night); border: 1px solid var(--rule); overflow: hidden; border-radius: .35rem; }
+.camera-preview video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.camera-preview > span { position: absolute; inset: auto 0 0; padding: .3rem; font-size: .67rem; background: #101019db; }
+.camera-preview button { position: absolute; inset: 0 0 auto auto; color: white; background: #10101999; }
+.countdown-caption { position: absolute; inset: auto .75rem .5rem; text-align: center; color: var(--candle); font: 400 1.125rem/1.5 var(--serif); text-shadow: 0 1px 6px var(--night); pointer-events: none; }
+.ritual-line { gap: .6rem; }
+#ritual-status { font-size: .875rem; color: #dfd8d4; overflow-wrap: anywhere; }
+.ritual-actions { flex-wrap: wrap; gap: .2rem; margin-top: .55rem; }
+#song-meter { flex: none; display: inline-flex; align-items: end; gap: 3px; height: 16px; }
+#song-meter i { width: 2px; height: 100%; background: var(--candle); transform-origin: bottom; }
+
+.album { border-top: 1px solid var(--rule); padding: 1.75rem 0 max(2.5rem, env(safe-area-inset-bottom)); }
+.album-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+h2 { font: 400 1.75rem/1.4 var(--serif); overflow-wrap: anywhere; }
+.album-content { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 3rem; margin-top: 1.15rem; }
+.album-entry { justify-content: flex-start; gap: 1rem; min-height: 6.5rem; padding: .5rem 0; text-align: left; color: var(--muted); }
+.album-entry > svg { width: 1rem; color: var(--candle); }
+.memory-preview { position: relative; display: grid; place-items: center; flex: none; width: 5rem; height: 4.5rem; border: 1px dashed var(--rule); border-radius: .25rem; }
+.memory-preview svg { width: 1.5rem; height: 1.5rem; }
+.memory-preview.has-photos { border: 0; }
+.memory-preview img { position: absolute; width: 70%; height: 80%; top: 10%; left: 4%; object-fit: cover; border: 2px solid #dfd5c5; transform: rotate(-8deg); }
+.memory-preview img + img { left: 24%; transform: rotate(6deg); }
+#photo-count { overflow-wrap: anywhere; }
+.blessing { border-left: 1px solid var(--rule); padding-left: 2.5rem; align-content: center; }
+.blessing p { color: #e3d2bf; font: 400 1.25rem/1.65 var(--serif); overflow-wrap: anywhere; }
+/* 自定义长信保留完整内容，信纸不挤出舞台或盖住下方控件。 */
+.letter-sequence[data-custom] { grid-template-rows: minmax(0, 1fr); padding-bottom: 3.25rem; }
+.letter-sequence[data-custom] .letter-composition { overflow: auto; overscroll-behavior: contain; pointer-events: auto; }
+.letter-sequence[data-custom] .letter-paper { max-height: none; }
+.blessing .subtle { padding-inline: 0 .7rem; }
+
+dialog { width: min(28rem, calc(100% - 2rem)); max-height: 88dvh; overflow: auto; padding: 2rem; border: 1px solid var(--rule); border-radius: .5rem; background: #191b25; color: var(--paper); box-shadow: 0 1rem 5rem #0008; }
+dialog::backdrop { background: #05070cbb; backdrop-filter: blur(6px); }
+.dialog-close { position: absolute; top: .5rem; right: .5rem; }
+dialog h2 { padding-right: 1.8rem; margin: .15rem 0 1.15rem; font-size: 1.5rem; }
+dialog label { display: block; margin: 1rem 0 .4rem; color: #d7cfca; font-size: .875rem; }
+dialog :is(input,textarea) { width: 100%; padding: .65rem .75rem; border: 1px solid var(--rule); border-radius: .25rem; background: #10121b; color: var(--paper); font-size: 1rem; }
+dialog textarea { resize: vertical; }
+.form-note, #photo-wish { margin: .7rem 0; color: var(--muted); font-size: .8125rem; }
+#personalize-form .primary { margin-top: .4rem; }
+#photo-dialog { width: min(38rem, calc(100% - 2rem)); overflow:visible; }
+.focused-photo {position:relative;width:fit-content;max-width:100%;margin:auto;border:5px solid #eadfcf;touch-action:pan-y;box-shadow:0 8px 46px #05091380;}
+.photo-edge-dust {position:absolute;inset:0;pointer-events:none;}
+.photo-edge-dust i {position:absolute;width:2px;height:2px;border-radius:50%;background:#f2efdc;box-shadow:0 0 5px #dceaf9;opacity:0;}
+.focused-photo img { display: block; max-width: 100%; max-height: 53dvh; margin: auto; object-fit: contain; }
+.photo-navigation { justify-content: center; gap: 1rem; margin-top: .5rem; }
+.flipped { transform: rotate(180deg); }
+#photo-position { font-variant-numeric: tabular-nums; }
+#photo-wish { text-align: center; }
+#toast, .noscript-note { position: fixed; z-index: 10; left: 50%; bottom: max(1rem,env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: min(32rem,calc(100% - 2rem)); padding: .75rem 1rem; background: #24242f; border: 1px solid var(--rule); border-radius: .35rem; color: var(--paper); font-size: .875rem; text-align: center; }
+.js-reveal .reveal { opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s var(--ease); }
+.js-reveal .reveal.visible { opacity: 1; transform: none; }
+@keyframes arrive { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+@keyframes drift { 0%,100% { opacity: 0; } 12%,70% { opacity: 1; } 100% { transform: translateY(-5rem); } }
+
+@media (min-width: 78rem) { h1 { font-size: 7.6rem; } }
+@media (max-width: 64rem) { h1 { font-size: 5.4rem; } .experience { column-gap: .5rem; } }
+@media (max-width: 44rem) {
+  .masthead-inner { min-height: 3.5rem; }
+  .experience { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto auto auto; grid-template-areas: 'greet' 'stage' 'wish' 'tools'; min-height: 0; padding-block: 1.6rem 1rem; }
+  .greeting { padding: 0; text-align: center; }
+  .eyebrow { justify-content: center; font-size: .56rem; letter-spacing: .18em; }
+  h1 { margin-top: .45rem; font-size: 4.35rem; line-height: 1.05; }
+  .salutation { margin: .05em auto 0; }
+  .hand-note { width: fit-content; margin: .35rem auto 0; font-size: 1.25rem; transform: rotate(-1deg); }
+  #dedication-message { max-width: 22em; margin: .85rem auto 0; padding: 0; border: 0; font-size: .875rem; line-height: 1.75; }
+  .stage { width: 100%; height: clamp(11rem, 37svh, 22rem); }
+  .wish-area { padding: 0; text-align: center; }
+  #make-wish { min-width: min(16rem,100%); }
+  .scene-tools { justify-self: center; gap: .1rem; margin-top: .55rem; }
+  .scene-tools button { font-size: .8125rem; padding-inline: .5rem; }
+  .scene-tools svg { width: 1rem; height: 1rem; }
+  .ritual-line, .ritual-actions { justify-content: center; }
+  .album { padding-block-start: 1rem; }
+  .album-content { grid-template-columns: minmax(0,1fr); gap: .8rem; margin-top: .25rem; }
+  .blessing { padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .camera-preview { width: 7rem; }
+  dialog { padding: 1.5rem; }
+}
+@media (max-width: 24rem), (max-width: 44rem) and (max-height: 42rem) {
+  .experience { padding-top: 1rem; } h1 { font-size: 3.7rem; } .scene-tools button { gap: .35rem; }
+}
+
+/* 只把舞台定位到视口：保留文档流和滚动位置，结束后回到原来的生日卡。 */
+html:has(body[data-party='on'], #experience:is([data-mode=countdown],[data-mode=celebration])) { overflow: hidden; overscroll-behavior: none; }
+:is(body[data-party='on'], body:has(#experience:is([data-mode=countdown],[data-mode=celebration]))) {
+  --ritual-top: max(.5rem, env(safe-area-inset-top));
+  --ritual-bottom: max(.6rem, env(safe-area-inset-bottom));
+  --concert-footer: max(6rem, calc(var(--ritual-height, 6rem) + var(--ritual-bottom) + .65rem));
+  .masthead { border-color: transparent; background: transparent; backdrop-filter: none; }
+  .card-mark, #personalize-open, .greeting, .scene-tools, .album, #make-wish { visibility: hidden; pointer-events: none; }
+  #sound-toggle { position: fixed; top: var(--ritual-top); right: max(var(--side), env(safe-area-inset-right)); }
+  .stage { --countdown-space: 34%; position: fixed; z-index: 2; inset: calc(var(--ritual-top) + 44px + .25rem) 0 var(--concert-footer); width: auto; height: auto; align-self: stretch; }
+  .scene-canvas { max-height: 145vw; margin-block: auto; }
+  .wish-area { position: fixed; z-index: 3; inset: auto max(.75rem, env(safe-area-inset-right)) var(--ritual-bottom) max(.75rem, env(safe-area-inset-left)); padding: 0; text-align: center; }
+  .ritual-line, .ritual-actions { justify-content: center; }
+  .ritual-actions { margin-top: .15rem; }
+  #ritual-exit { border-color: var(--rule); }
+  #song-retry { color: var(--candle); }
+  #toast { bottom: var(--concert-footer); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js-reveal .reveal { opacity: 1; transform: none; }
+}

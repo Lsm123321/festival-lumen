@@ -1,0 +1,29 @@
+/* 视觉倒数来自烛芯粒子；保留原来的 live region 给读屏。 */
+#countdown-caption.sr-only { inset: 0 auto auto 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.orbit-player, .meteor-memory { --starlight: #fff2d5; --silver: #ced8e1; }
+.orbit-player[hidden], .orbit-bands[hidden], .meteor-memory[hidden] { display: none; }
+.orbit-player { display: flex; align-items: center; gap: 1.15rem; width: min(33rem, 86vw); margin: 0 auto .4rem; padding: .85rem 0 .2rem; }
+.orbit-track { height: 2px; position: relative; flex: 1; background: linear-gradient(to right, #f3d397 var(--progress), #aeb6cb50 var(--progress)); }
+.orbit-head { position: absolute; left: var(--progress); top: 50%; transform: translate(-50%, -50%); width: .43rem; height: .43rem; border-radius: 50%; background: var(--starlight); box-shadow: 0 0 .45rem #fff0cc, 0 0 .85rem #eeb67f; }
+.orbit-bands { position: absolute; left: 50%; bottom: .5rem; transform: translateX(-50%); height: .86rem; display: flex; align-items: stretch; gap: 2px; }
+.orbit-band { width: 2px; border-radius: 2px; transform-origin: bottom; background: linear-gradient(to top, #e9c49a, var(--starlight)); }
+.orbit-time { min-width: 6.4em; text-align: end; color: var(--silver); font: 500 .78rem/1.3 var(--roman, Georgia, serif); font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.meteor-memory { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; pointer-events: none; }
+.meteor-card { grid-area: 1 / 1; margin: 0; padding: .36rem; max-width: min(60vw, 23rem); background: linear-gradient(130deg,#e9e2d9,#747583 48%,#cfcbd0); border-radius: .48rem; box-shadow: 0 1rem 4rem #03030bc2, 0 0 1rem #ced8e144; }
+.meteor-print { display: block; width: auto; height: auto; max-width: min(56vw,22rem); max-height: min(43svh,23rem); object-fit: contain; border-radius: .23rem; }
+.meteor-dust { grid-area: 1 / 1; position: relative; width: 1px; height: 1px; z-index: 1; }
+.meteor-mote { position: absolute; width: 3px; height: 2px; border-radius: 50%; background: var(--silver); box-shadow: 0 0 5px #f3faff; transform: translate(calc(var(--dx) * (.7 + var(--scatter) * 1.6)), calc(var(--dy) * (.7 + var(--scatter) * 1.6))); }
+@media (max-height: 32rem) { .orbit-player { margin-bottom: 0; padding-top: .5rem; } .meteor-print { max-height: 32svh; } }
+
+/* 暖金音符停留在舞台两侧，给中央的信件与照片留出空间。 */
+.melody-notes { position: absolute; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; }
+.melody-notes[hidden] { display: none; }
+.melody-note {
+  position: absolute;
+  color: #fce3af;
+  font: 400 clamp(1.35rem, 2.6vw, 2.35rem)/1 var(--roman, Georgia, serif);
+  text-shadow: 0 0 .4rem #dfa962, 0 0 1.2rem #b36d55;
+  transform: translate3d(calc(-50% + var(--note-x)), var(--note-y), 0) rotate(var(--note-turn));
+  user-select: none;
+}
+@media (prefers-reduced-motion: reduce) { .melody-notes { display: none; } }

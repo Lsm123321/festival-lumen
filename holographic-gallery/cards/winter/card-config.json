@@ -1,0 +1,18 @@
+{
+  "title": "WINTER EVERGREEN",
+  "subtitle": "冬夜星树",
+  "edition": "NO. 001",
+  "collection": "节日全息典藏",
+  "description": "拾起冬夜的第一束光",
+  "appearance": {
+    "finish": "pearl"
+  },
+  "parameters": {
+    "subjectScale": 1,
+    "subjectDepth": 0.42,
+    "backgroundDepth": -0.29,
+    "effectsScale": 1,
+    "effectsDepth": 0.66,
+    "foil": 0.46
+  }
+}

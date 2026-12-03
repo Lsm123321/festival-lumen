@@ -1,0 +1,4 @@
+festival.laozu.us.ci {
+	encode gzip
+	reverse_proxy lumen-festival:4196
+}

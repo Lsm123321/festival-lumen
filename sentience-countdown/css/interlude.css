@@ -1,0 +1,168 @@
+/* ============================================================
+   过场阶段（桌面锁定屏版）：③ CRT 电视短路 → ④ 全屏数字雨
+   → ⑤ 倒计时锁定屏（归零后 CRT 反转重亮收尾）
+   ============================================================ */
+
+/* ---------- 层级底座（body::after 扫描线永远在最上） ---------- */
+#rain_canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: none;
+    transition: opacity .8s ease;
+}
+#crt_flash {
+    position: fixed;
+    inset: 0;
+    z-index: 800;
+    background: #eafcff;
+    opacity: 0;
+    pointer-events: none;
+}
+#crt_flash.fired  { opacity: 1; transition: opacity .06s linear; }
+#crt_flash.fading { opacity: 0; transition: opacity .5s ease; }
+
+/* 归零后的 CRT 反转：黑屏中重新浮现一条水平亮线（收尾演出） */
+.crt_relight {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 0.35vh;
+    background: var(--accent);
+    box-shadow: 0 0 3vh var(--accent), 0 0 8vh var(--accent-dim);
+    z-index: 850;
+    opacity: 0;
+    transform: scaleX(0);
+    animation: relightGrow .9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    pointer-events: none;
+}
+@keyframes relightGrow {
+    from { opacity: 0; transform: scaleX(0); }
+    to   { opacity: 1; transform: scaleX(1); }
+}
+
+/* ---------- ③ CRT 电视短路 ----------
+   标题画面先抖动，再垂直压扁成一条亮线，亮点收缩后白闪熄屏 */
+#boot_screen.crt_shake {
+    animation: crtShake .09s steps(2, end) infinite;
+}
+@keyframes crtShake {
+    0%   { transform: translateX(-0.6vh) skewY(0.4deg); }
+    50%  { transform: translateX(0.6vh)  skewY(-0.4deg); }
+    100% { transform: translateX(-0.6vh) skewY(0.4deg); }
+}
+#boot_screen.crt_collapse {
+    transform: scaleY(0.006);
+    filter: brightness(2.6) contrast(1.4);
+    transition: transform .3s cubic-bezier(.55, 0, .85, .36),
+                filter .3s linear;
+}
+#boot_screen.crt_dot {
+    transform: scaleY(0.006) scaleX(0.02);
+    filter: brightness(4.2);
+    transition: transform .22s cubic-bezier(.4, 0, .8, .4),
+                filter .22s linear;
+}
+
+/* ---------- ⑤ 倒计时界面 ---------- */
+#countdown_section {
+    position: fixed;
+    inset: 0;
+    z-index: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;   /* 透明态不挡下层交互 */
+    transition: opacity .9s ease;
+}
+#countdown_section.shown { opacity: 1; }
+#countdown_section.gone  { opacity: 0; }
+
+#countdown_head {
+    margin: 0 0 3vh 0;
+    font-family: var(--font_mono);
+    font-size: 1.5vh;
+    letter-spacing: .5vh;
+    color: var(--accent-dim);
+    border-bottom: .092vh solid var(--accent-faint);
+    padding: 0 1.2vh .8vh 1.2vh;
+}
+#countdown_head b {
+    font-weight: normal;
+    color: var(--accent);
+}
+
+#countdown_grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.6vh;
+}
+.cd_cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 13vh;
+}
+.cd_num {
+    font-family: var(--font_main_light);
+    font-size: 11vh;
+    line-height: 1;
+    /* 跳秒落位时的故障余韵 */
+    text-shadow: 0 0 1.6vh rgba(var(--color_r), var(--color_g), var(--color_b), .35);
+}
+.cd_num.spin { animation: numSnap .12s steps(2, end) infinite; }
+@keyframes numSnap {
+    0%   { opacity: .55; transform: translateY(-0.25vh); }
+    100% { opacity: 1;   transform: translateY(0.25vh); }
+}
+.cd_lab {
+    margin-top: 1.2vh;
+    font-family: var(--font_mono);
+    font-size: 1.2vh;
+    letter-spacing: .4vh;
+    opacity: .5;
+}
+.cd_sep {
+    font-family: var(--font_main_light);
+    font-size: 9vh;
+    line-height: 1;
+    opacity: .45;
+    animation: blink 1s steps(1) infinite;
+}
+
+#countdown_foot {
+    margin: 4.5vh 0 0 0;
+    font-family: var(--font_mono);
+    font-size: 1.2vh;
+    letter-spacing: .55vh;
+    opacity: .4;
+}
+
+#opening_retry {
+    min-height: 44px;
+    margin-top: .8rem;
+    padding: .5rem .85rem;
+    border: 1px solid var(--accent-dim);
+    border-radius: 0;
+    background: var(--color_light_black);
+    color: var(--accent);
+    font: .8rem var(--font_mono), monospace;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: border-color .2s ease-out, background-color .2s ease-out;
+}
+#opening_retry:hover, #opening_retry:focus-visible {
+    border-color: var(--accent);
+    background: var(--color_grey);
+}
+#opening_retry:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* 小屏压缩 */
+@media (max-width: 720px) {
+    .cd_cell { min-width: 9vh; }
+    .cd_num  { font-size: 7vh; }
+    .cd_sep  { font-size: 6vh; }
+}

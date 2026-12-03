@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SENTIENCE | Administration</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/gate.css">
+  <script type="module" src="/admin.mjs"></script>
+</head>
+<body class="admin-page">
+  <header class="admin-bar">
+    <div class="workspace admin-bar-inner">
+      <span class="signal">SENTIENCE / ADMIN</span>
+      <button id="logout" type="button">Sign out</button>
+    </div>
+  </header>
+  <main class="workspace admin-main">
+    <h1>Access management</h1>
+    <p id="admin-status" class="status" role="status">Loading administration...</p>
+    <button id="admin-retry" type="button" hidden>Retry</button>
+    <div id="admin-content" hidden>
+      <section class="guest-section wish-inbox" aria-labelledby="wishes-title">
+        <div class="wish-toolbar">
+          <h2 id="wishes-title">Wish inbox</h2>
+          <span id="wish-pending-count" class="wish-count" role="status" aria-atomic="true">Pending: —</span>
+        </div>
+        <div class="wish-toolbar">
+          <label class="field wish-filter">Wish status
+            <select id="wish-filter">
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="all">All wishes</option>
+            </select>
+          </label>
+          <button id="wish-refresh" type="button">Refresh wishes</button>
+        </div>
+        <p id="wish-status" class="status wish-live" role="status"></p>
+        <p id="wish-result" class="status wish-live" role="status"></p>
+        <p id="wish-empty" class="admin-hint" hidden>No wishes match this filter.</p>
+        <ul id="wish-list" class="wish-list" aria-label="Wishes"></ul>
+        <nav id="wish-pages" class="wish-toolbar" aria-label="Wish pages" hidden>
+          <button id="wish-prev" type="button">Previous page</button>
+          <span id="wish-page"></span>
+          <button id="wish-next" type="button">Next page</button>
+        </nav>
+      </section>
+      <div class="admin-columns">
+        <section aria-labelledby="settings-title">
+          <h2 id="settings-title">Countdown settings</h2>
+          <form id="settings-form" method="post">
+            <label class="field">Title <input name="title" type="text" required></label>
+            <label class="field">Subtitle <textarea name="subtitle" rows="2"></textarea></label>
+            <label class="field">Unlock time (local) <input name="unlockAt" type="datetime-local" step="1" required aria-describedby="unlock-hint"></label>
+            <p class="admin-hint" id="unlock-hint" role="status">只有实际改动截止时间，才会重新播放倒计时。</p>
+            <button type="submit" class="primary">保存倒计时</button>
+            <p class="status" id="settings-status" role="status"></p>
+          </form>
+        </section>
+        <section aria-labelledby="create-title">
+          <h2 id="create-title">Add guest</h2>
+          <form id="create-form" method="post">
+            <label class="field">Username <input name="username" type="text" autocapitalize="none" spellcheck="false" required></label>
+            <label class="field">Display name <input name="name" type="text" required></label>
+            <label class="field">Message <textarea name="message" rows="2"></textarea></label>
+            <button type="submit" class="primary">Create guest</button>
+            <p class="status" id="create-status" role="status"></p>
+          </form>
+          <aside id="new-password" class="password-output" hidden aria-labelledby="password-label">
+            <strong id="password-label">New guest password</strong>
+            <code id="password-value"></code>
+            <p class="password-note">Copy it now. It cannot be retrieved later.</p>
+            <button id="copy-password" type="button">Copy password</button>
+            <button id="hide-password" type="button">Dismiss</button>
+          </aside>
+        </section>
+      </div>
+      <section class="guest-section activity-section" aria-labelledby="activity-title">
+        <h2 id="activity-title">体验文案</h2>
+        <p class="admin-hint">留空会使用原来的文案。来宾的专属题赠优先于默认题赠。</p>
+        <form id="activity-form" method="post">
+          <div id="activity-fields" class="activity-fields"></div>
+          <div class="guest-actions">
+            <button id="save-activity" type="submit" class="primary">保存体验文案</button>
+            <button id="clear-activity" type="button">填回默认设置</button>
+          </div>
+          <p class="status" id="activity-status" role="status"></p>
+        </form>
+      </section>
+      <section class="guest-section" aria-labelledby="arcade-title">
+        <h2 id="arcade-title">Arcade draw rules</h2>
+        <p class="admin-hint" id="arcade-rules-hint">Base odds apply when neither a guarantee nor a preset determines the prize.</p>
+        <form id="arcade-form" method="post">
+          <fieldset id="arcade-fields" class="admin-fields" aria-describedby="arcade-rules-hint">
+            <div class="arcade-toolbar">
+              <label class="field arcade-number">Jackpot guarantee (draws)
+                <input name="pity" type="number" min="0" max="10000" step="1" required aria-describedby="arcade-pity-hint">
+              </label>
+              <p class="admin-hint" id="arcade-pity-hint">Use 0 to disable. Otherwise, this is the maximum number of draws between jackpots.</p>
+            </div>
+            <p class="admin-hint" id="arcade-copy-hint">Use one line per field (title up to 48 characters, description up to 160). Clear a field to restore its default.</p>
+            <p class="admin-hint" id="arcade-odds-hint">Use up to two decimal places. The five base chances must add up to 100%.</p>
+            <div id="arcade-prizes" class="arcade-prizes"></div>
+            <div class="arcade-toolbar">
+              <p id="arcade-total" class="arcade-total" role="status" aria-atomic="true"></p>
+              <button type="submit" class="primary">Save draw rules</button>
+            </div>
+          </fieldset>
+          <p class="status" id="arcade-status" role="status"></p>
+        </form>
+      </section>
+      <section class="guest-section" aria-labelledby="guests-title">
+        <h2 id="guests-title">Guests <span id="guest-count"></span></h2>
+        <p id="no-guests" hidden>No guests yet.</p>
+        <ul class="guest-list" id="guest-list"></ul>
+      </section>
+    </div>
+    <noscript>JavaScript is required to manage access.</noscript>
+  </main>
+  <template id="wish-template">
+    <li class="wish-row">
+      <div class="wish-heading">
+        <h3 class="wish-guest"></h3>
+        <span class="wish-state"></span>
+      </div>
+      <p class="wish-ticket"></p>
+      <p class="wish-times"></p>
+      <p class="wish-text"></p>
+      <p class="wish-reason" hidden></p>
+      <details class="wish-history">
+        <summary>Version history</summary>
+        <p class="status wish-live" role="status"></p>
+        <button type="button" class="wish-history-retry" hidden>Retry history</button>
+        <ol class="wish-versions"></ol>
+      </details>
+      <form class="wish-review" method="post" hidden>
+        <fieldset class="admin-fields">
+          <legend>Review wish</legend>
+          <label class="field">Rejection reason (required to reject, up to 300 characters)
+            <textarea name="reason" rows="2"></textarea>
+          </label>
+          <div class="guest-actions">
+            <button type="submit" name="decision" value="approved" class="primary">Approve</button>
+            <button type="submit" name="decision" value="rejected" class="danger">Reject</button>
+          </div>
+        </fieldset>
+        <p class="status wish-live" role="status"></p>
+      </form>
+    </li>
+  </template>
+  <template id="guest-template">
+    <li class="guest-row">
+      <details>
+        <summary>
+          <strong class="guest-name"></strong><code class="guest-username"></code>
+          <span class="guest-progress"></span><span class="guest-draw-progress"></span>
+        </summary>
+        <div class="guest-editor">
+          <form class="guest-profile" method="post" aria-label="Guest profile">
+            <fieldset class="admin-fields">
+              <label class="field">Display name <input name="name" type="text" required></label>
+              <label class="field">Message <textarea name="message" rows="2"></textarea></label>
+              <button type="submit">Save profile</button>
+            </fieldset>
+            <p class="status" role="status"></p>
+          </form>
+          <form class="guest-arcade" method="post" aria-label="Guest arcade settings" hidden>
+            <fieldset class="admin-fields">
+              <legend>Arcade allowance</legend>
+              <dl class="guest-arcade-stats">
+                <div><dt>Saved quota</dt><dd data-stat="total"></dd></div>
+                <div><dt>Draws used</dt><dd data-stat="used"></dd></div>
+                <div><dt>Draws left</dt><dd data-stat="remaining"></dd></div>
+                <div><dt>Jade blessing</dt><dd data-stat="jade"></dd></div>
+              </dl>
+              <label class="field arcade-number">Total draw quota
+                <input name="total" type="number" min="0" max="10000" step="1" required>
+              </label>
+              <p class="admin-hint preset-hint">Preset prizes by draw number (1–100). Skipped numbers use the draw rules. Guarantees take priority. Edits apply to future draws, and presets can be reused after a reset.</p>
+              <div class="preset-list"></div>
+              <div class="guest-actions">
+                <button class="add-preset" type="button">Add preset</button>
+                <button type="submit" class="primary">Save allowance and presets</button>
+              </div>
+            </fieldset>
+            <p class="status" role="status"></p>
+          </form>
+          <div class="guest-reset">
+            <button class="reset danger" type="button">Reset play state</button>
+            <p class="status" role="status"></p>
+          </div>
+        </div>
+      </details>
+    </li>
+  </template>
+  <template id="prize-template">
+    <fieldset class="prize-row">
+      <legend class="prize-id"></legend>
+      <label class="field">Prize title <input name="title" type="text" aria-describedby="arcade-copy-hint"></label>
+      <label class="field">Prize description <input name="content" type="text" aria-describedby="arcade-copy-hint"></label>
+      <label class="field">Base chance (%)
+        <input name="bps" type="text" inputmode="decimal" aria-describedby="arcade-odds-hint arcade-total" required>
+      </label>
+    </fieldset>
+  </template>
+  <template id="preset-template">
+    <div class="preset-row">
+      <label class="field">Draw number <input type="number" min="1" max="100" step="1" required></label>
+      <label class="field">Preset prize <select required></select></label>
+      <button class="remove-preset" type="button">Remove preset</button>
+    </div>
+  </template>
+  <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <form method="dialog">
+      <h2 id="reset-title">Reset guest play state?</h2>
+      <p id="reset-description">This clears card collection progress, arcade draws, tickets and their wishes (including all versions and reviews), and the Jade blessing for <strong id="reset-guest"></strong>. The saved draw quota and presets are kept.</p>
+      <div class="guest-actions">
+        <button value="cancel" autofocus>Cancel</button>
+        <button value="reset" class="danger">Confirm reset</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

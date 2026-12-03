@@ -1,0 +1,22 @@
+services:
+  lumen:
+    image: node:24-alpine
+    container_name: lumen-festival
+    restart: unless-stopped
+    working_dir: /app
+    command: node server.mjs
+    environment:
+      LUMEN_PORT: "4196"
+      LUMEN_ORIGIN: "https://festival.laozu.us.ci"
+      LUMEN_DATA_DIR: "/data"
+    volumes:
+      - /root/lumen-festival/app:/app:ro
+      - /root/lumen-festival/data:/data
+    ports:
+      - "127.0.0.1:4197:4196"
+    networks:
+      - lumen_net
+
+networks:
+  lumen_net:
+    external: true

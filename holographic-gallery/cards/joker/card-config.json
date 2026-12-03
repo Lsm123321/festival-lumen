@@ -1,0 +1,18 @@
+{
+  "title": "THE JESTER",
+  "subtitle": "假面戏谑",
+  "edition": "NO. 004",
+  "collection": "节日全息典藏",
+  "description": "帷幕掀开，笑声先登场",
+  "appearance": {
+    "finish": "pearl"
+  },
+  "parameters": {
+    "subjectScale": 1,
+    "subjectDepth": 0.42,
+    "backgroundDepth": -0.29,
+    "effectsScale": 1,
+    "effectsDepth": 0.66,
+    "foil": 0.46
+  }
+}

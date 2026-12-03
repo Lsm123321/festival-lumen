@@ -1,0 +1,18 @@
+{
+  "title": "THE JADE SEAL",
+  "subtitle": "御印流光",
+  "edition": "NO. 005",
+  "collection": "节日全息典藏",
+  "description": "一方温玉，刻下岁月印记",
+  "appearance": {
+    "finish": "pearl"
+  },
+  "parameters": {
+    "subjectScale": 1,
+    "subjectDepth": 0.42,
+    "backgroundDepth": -0.29,
+    "effectsScale": 1,
+    "effectsDepth": 0.66,
+    "foil": 0.46
+  }
+}

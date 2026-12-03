@@ -1,0 +1,34 @@
+{
+  "title": "LUCKY SPIN",
+  "subtitle": "幸运时刻",
+  "edition": "NO. 002",
+  "collection": "节日全息典藏",
+  "description": "灯亮的时候，好运刚刚转到",
+  "appearance": {
+    "finish": "pearl",
+    "background": "#24212a"
+  },
+  "parameters": {
+    "subjectScale": 1,
+    "subjectDepth": 0.42,
+    "backgroundDepth": -0.29,
+    "effectsScale": 1,
+    "effectsDepth": 0.66,
+    "foil": 0.46
+  },
+  "assets": {
+    "subject": "../assets/subject.png",
+    "background": "../assets/background.png",
+    "text": "../assets/text.png",
+    "lineart": "../assets/lineart.png",
+    "effects": "../assets/effects.png",
+    "model": "./assets/card.glb"
+  },
+  "safeArea": {
+    "scale": 1,
+    "offset": [
+      0,
+      0
+    ]
+  }
+}

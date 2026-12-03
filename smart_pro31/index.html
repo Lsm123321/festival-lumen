@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100c0d">
+  <meta name="description" content="打开生日蛋糕或老虎机抽奖卡片。">
+  <link rel="icon" type="image/svg+xml" href="./src/media/cards/favicon.svg">
+  <title>礼物收藏册</title>
+  <link rel="stylesheet" href="./src/card-gallery.css">
+  <script type="module" src="./src/card-gallery.js"></script>
+</head>
+<body>
+  <main class="collection" aria-labelledby="collection-title">
+    <header class="collection-header">
+      <h1 id="collection-title">礼物收藏册</h1>
+      <p>点击卡片，或向右拉动撕条打开。</p>
+    </header>
+    <ul class="collection-grid">
+      <li class="gift gift-birthday" data-gift>
+        <a class="gift-link" href="./birthday.html" aria-labelledby="birthday-card-title">
+          <div class="gift-art">
+            <img src="./src/media/cards/birthday.png" alt="" width="768" height="1024" decoding="async">
+            <span class="gift-seal" aria-hidden="true"></span>
+          </div>
+          <span class="gift-caption"><span id="birthday-card-title">生日蛋糕</span><span aria-hidden="true">↗</span></span>
+        </a>
+        <button class="gift-strip" type="button" aria-label="撕开生日蛋糕卡片" data-tear hidden><span aria-hidden="true">向右撕开&nbsp; ›</span></button>
+      </li>
+      <li class="gift gift-arcade" data-gift>
+        <a class="gift-link" href="./arcade.html" aria-labelledby="arcade-card-title">
+          <div class="gift-art">
+            <img src="./src/media/cards/arcade.png" alt="" width="768" height="1024" decoding="async">
+            <span class="gift-seal" aria-hidden="true"></span>
+          </div>
+          <span class="gift-caption"><span id="arcade-card-title">老虎机抽奖</span><span aria-hidden="true">↗</span></span>
+        </a>
+        <button class="gift-strip" type="button" aria-label="撕开老虎机抽奖卡片" data-tear hidden><span aria-hidden="true">向右撕开&nbsp; ›</span></button>
+      </li>
+      <li class="gift gift-christmas">
+        <div class="gift-art"><img src="./src/media/cards/christmas.png" alt="" width="768" height="1024" decoding="async"></div>
+        <p class="gift-caption"><span>圣诞树</span><small>暂未开放</small></p>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+# 运行数据和敏感文件
+.lumen-birthday/
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+local-4196.json
+local-4196.log
+local-4196.error.log
+.env
+.env.*
+!.env.example
+
+# 编辑器、代理和测试缓存
+.mimosa/
+.zcode/
+.playwright-mcp/
+gui-test-screenshots/
+coverage/
+node_modules/
+
+# 归档和第三方参考资料不进入公开源码
+references/
+smart_pro31/art/backup-*
+smart_pro31/backup/
+*.zip
+*.tar
+*.tar.gz
+
+# 系统与临时文件
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*.swp
+
+# 体积较大的开发截图与个人来源素材（不进入公开仓库）
+smart_pro31/docs/
+holographic-gallery/verification/
+holographic-gallery/cards/*/reference-*.png

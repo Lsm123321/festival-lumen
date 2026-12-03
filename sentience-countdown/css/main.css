@@ -1,0 +1,157 @@
+/* ============================================================
+   eDEX-UI 同风格原型 · 全局框架
+   配色/字体精确取自原版 themes/tron.json（原项目 GPL-3.0）
+   ============================================================ */
+
+/* ---- 主题变量 ---- */
+:root {
+    --color_r: 170;
+    --color_g: 207;
+    --color_b: 209;
+    --color_black: #000000;
+    --color_light_black: #05080d;
+    --color_grey: #262828;
+
+    /* 高频主题色，免得满屏写 rgb(var(--color_r)...) */
+    --accent: rgb(var(--color_r), var(--color_g), var(--color_b));
+    --accent-dim: rgba(var(--color_r), var(--color_g), var(--color_b), 0.5);
+    --accent-faint: rgba(var(--color_r), var(--color_g), var(--color_b), 0.3);
+
+    --font_main: "United Sans Medium";
+    --font_main_light: "United Sans Light";
+    --font_mono: "Fira Mono";
+}
+
+/* ---- 原版自带字体 ---- */
+@font-face { font-family: "United Sans Medium"; src: url("../assets/fonts/united_sans_medium.woff2") format("woff2"); }
+@font-face { font-family: "United Sans Light";  src: url("../assets/fonts/united_sans_light.woff2") format("woff2"); }
+@font-face { font-family: "Fira Mono";          src: url("../assets/fonts/fira_mono.woff2") format("woff2"); }
+@font-face { font-family: "Fira Code";          src: url("../assets/fonts/fira_code.woff2") format("woff2"); }
+
+html, body {
+    width: 100%; height: 100%;
+    margin: 0vh; padding: 0vh;
+    overflow: hidden;
+}
+
+body {
+    user-select: none !important;
+    padding-top: 1.85vh;
+    color: var(--accent);
+    font-family: var(--font_main), sans-serif;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    /* 原版网格背景：两个方向的 linear-gradient 叠出方格线，底色 grey */
+    background:
+        linear-gradient(90deg, var(--color_light_black) 1.85vh, transparent 1%) center,
+        linear-gradient(var(--color_light_black) 1.85vh, transparent 1%) center,
+        var(--color_grey);
+    background-size: 2.04vh 2.04vh;
+}
+
+/* 纯色深底（boot 日志与 glitch 中段使用，boot.js 控制切换时机） */
+body.solidBackground {
+    background: var(--color_light_black);
+}
+
+/* 滚动条（终端输出区可能溢出） */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-button { display: none; }
+::-webkit-scrollbar-track {
+    background: var(--accent-dim);
+    border: 3px solid var(--color_light_black);
+}
+::-webkit-scrollbar-thumb { background: var(--accent); }
+
+/* ---- 氛围层：扫描线 + 暗角。原版没有，纯加分项，压得极轻不抢戏 ---- */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 99999999;
+    background:
+        repeating-linear-gradient(0deg,
+            rgba(0,0,0,0.10) 0px, rgba(0,0,0,0.10) 1px,
+            transparent 1px, transparent 3px),
+        radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.45) 100%);
+}
+
+/* ---- 面板标题条：PANEL / SYSTEM 双端对齐 + 两端小竖线（精确复刻 main.css） ---- */
+section > h3.title:first-child {
+    position: fixed;
+    margin: 0vh;
+    padding: 0vh 0.925vh;
+    font-size: 1.02vh;
+    font-weight: normal;
+    letter-spacing: 0.1vh;
+    border-bottom: 0.092vh solid var(--accent-faint);
+}
+section > h3.title:first-child > p {
+    display: inline-block;
+    margin: 0vh;
+    width: 49.4%;
+}
+section > h3.title:first-child > p:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+section > h3.title:first-child::before,
+section > h3.title:first-child::after {
+    content: "";
+    position: relative;
+    bottom: -0.555vh;
+    height: 0.46vh;
+}
+section > h3.title:first-child::before {
+    border-left: 0.092vh solid var(--accent-faint);
+    left: -0.925vh;
+}
+section > h3.title:first-child::after {
+    border-right: 0.092vh solid var(--accent-faint);
+    right: -1.2vh;
+}
+
+/* ---- 启动门控 ---- */
+#boot_gate {
+    position: fixed;
+    inset: 0;
+    z-index: 999999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#boot_gate_btn {
+    background: transparent;
+    border: 0.18vh solid var(--accent-dim);
+    color: var(--accent);
+    font-family: var(--font_main);
+    font-size: 2.2vh;
+    letter-spacing: 0.4vh;
+    padding: 2.5vh 4vh;
+    cursor: pointer;
+    /* 与终端壳同款的 TRON 切角 */
+    clip-path: polygon(0 0, calc(100% - 1.6vh) 0, 100% 1.6vh, 100% 100%, 1.6vh 100%, 0 calc(100% - 1.6vh));
+    animation: gateBreath 2.4s ease-in-out infinite;
+    transition: background .3s ease, box-shadow .3s ease;
+    text-align: center;
+}
+#boot_gate_btn:hover {
+    background: var(--accent-faint);
+    box-shadow: 0 0 3vh var(--accent-faint);
+}
+#boot_gate_btn p { margin: 0; }
+#boot_gate_btn .gate_hint {
+    margin-top: 1vh;
+    font-family: var(--font_mono);
+    font-size: 1.1vh;
+    letter-spacing: 0.2vh;
+    opacity: 0.5;
+}
+@keyframes gateBreath {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.55; }
+}

@@ -1,0 +1,130 @@
+/* ============================================================
+   启动动画：boot 日志屏 + glitch 标题
+   数值与手法精确复刻自原版 assets/css/boot_screen.css
+   ============================================================ */
+
+section#boot_screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    padding: 0; margin: 0;
+    overflow: hidden;
+    z-index: 9999999;
+
+    font-family: monospace;
+    font-size: 1.4vh;
+    text-align: left;
+    display: flex;
+    align-items: flex-end;      /* 日志从左下角"长"出来 */
+    justify-content: flex-start;
+}
+
+/* 标题屏阶段：居中显示 logo（列向排布：主标题 + 副标题） */
+section#boot_screen.center {
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+section#boot_screen h1 {
+    font-family: var(--font_main);
+    font-size: 10vh;
+    text-align: center;
+    border-bottom: 0.46vh solid var(--accent);
+    padding-top: 2vh;
+    padding-right: 2vh;
+    padding-left: 1.5vh;
+    background-color: transparent;
+
+    opacity: 0;
+    animation-name: fadeInTitle;
+    animation-duration: 300ms;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+    animation-iteration-count: 1;
+}
+
+/* glitch 状态下真实文字隐形，只留上下两片伪元素在抖 */
+section#boot_screen h1.glitch {
+    border: none;
+    color: transparent;
+}
+
+@keyframes fadeInTitle {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* 副标题：点题"数字生命"，与主标题同拍淡入（略延迟），不参与 glitch */
+section#boot_screen p.title_sub {
+    font-family: var(--font_mono);
+    font-size: 1.4vh;
+    letter-spacing: 0.5vh;
+    margin: 2.2vh 0 0 0;
+    color: rgba(var(--color_r), var(--color_g), var(--color_b), 0.55);
+
+    opacity: 0;
+    animation-name: fadeInTitle;
+    animation-duration: 600ms;
+    animation-timing-function: linear;
+    animation-delay: 400ms;
+    animation-fill-mode: forwards;
+}
+
+/* glitch 实现：::before/::after 各显示文字的一半（clip-path 切开上下），
+   再以 50ms 无限交替位移抖动 —— TRON 里物体"删格化(derezz)"的撕裂感 */
+section#boot_screen h1::before {
+    content: var(--boot-title, "SENTIENCE");
+    display: block;
+    transform: translateY(100%) translateX(-2%);
+    clip-path: polygon(100% 0%, 100% 40%, 0% 40%, 0% 0%);
+    color: rgba(var(--color_r), var(--color_g), var(--color_b), 0.8);
+
+    animation-name: derezzer_top;
+    animation-duration: 50ms;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate-reverse;
+    animation-play-state: paused;
+    height: 0px;
+    opacity: 0;
+}
+
+section#boot_screen h1.glitch::before {
+    height: auto;
+    opacity: 1;
+    animation-play-state: running;
+}
+
+@keyframes derezzer_top {
+    from { transform: translateY(100%) translateX(-1%); }
+    to   { transform: translateY(100%) translateX(-5%); }
+}
+
+section#boot_screen h1::after {
+    content: var(--boot-title, "SENTIENCE");
+    display: block;
+    transform: translateY(-100%) translateX(2%);
+    clip-path: polygon(100% 40%, 100% 100%, 0% 100%, 0% 40%);
+    color: rgba(var(--color_r), var(--color_g), var(--color_b), 0.9);
+
+    animation-name: derezzer_bottom;
+    animation-duration: 50ms;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate-reverse;
+    animation-play-state: paused;
+    height: 0px;
+    opacity: 0;
+}
+
+section#boot_screen h1.glitch::after {
+    height: auto;
+    opacity: 1;
+    animation-play-state: running;
+}
+
+@keyframes derezzer_bottom {
+    from { transform: translateY(-100%) translateX(1%); }
+    to   { transform: translateY(-100%) translateX(3%); }
+}

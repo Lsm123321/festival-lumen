@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#201828">
+  <meta name="description" content="拉下好运印务的机台拉杆，抽一张好运票。">
+  <link rel="icon" type="image/svg+xml" href="./src/media/cards/favicon.svg">
+  <title>生日扭运机 · 好运印务</title>
+  <style>
+    :root { color-scheme: dark; --cream: #fff2cd; --gold: #ffcf53; --ink: #201828; }
+    body { margin: 0; color: var(--cream); background: radial-gradient(ellipse at top, #3a2b44, transparent 65%), var(--ink); font: 1rem/1.6 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+    .arcade-start { box-sizing: border-box; min-height: 100vh; min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: .75rem; padding: 1.5rem; text-align: center; }
+    .arcade-start h1, .arcade-start p { margin: 0; }
+    .arcade-start h1 { font: 700 2rem/1.35 'Songti SC', 'SimSun', serif; }
+    .arcade-start nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1rem; }
+    .arcade-start a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); text-underline-offset: .2em; }
+    .arcade-start a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .arcade-dialog .arc-head .arc-close { width: auto; padding-inline: .75rem; white-space: nowrap; }
+  </style>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <script type="module" src="./src/arcade-page.js"></script>
+</head>
+<body>
+  <main class="arcade-start">
+    <h1>生日扭运机</h1>
+    <p id="arcade-load-status" role="status">正在启动机台…</p>
+    <noscript><style>#arcade-load-status { display: none; }</style><p>请启用 JavaScript 后重新加载机台。</p></noscript>
+    <nav aria-label="机台页面操作">
+      <a id="arcade-home" href="./">返回首页</a>
+      <a href="./arcade.html">重新加载</a>
+    </nav>
+  </main>
+</body>
+</html>

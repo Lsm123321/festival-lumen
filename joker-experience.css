@@ -1,0 +1,41 @@
+:root {
+  color-scheme: dark;
+  --night: #071721;
+  --ink: #f0f8f3;
+  --gold: #f5d69c;
+  --line: #d1e8df40;
+  --script: 'Edwardian Script ITC', 'Kunstler Script', 'Snell Roundhand', 'Apple Chancery', 'URW Chancery L', 'Segoe Script', cursive;
+  --body: 'Source Sans 3', 'Microsoft YaHei', sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--night); font: 1rem/1.5 var(--body); }
+.winter-scene { position: relative; isolation: isolate; min-height: 24rem; height: 100vh; height: 100dvh; overflow: hidden; }
+#winter-tree { position: absolute; inset: 0; display: block; width: 100%; height: 100%; background: radial-gradient(ellipse at 58% 38%, #224c55, var(--night) 74%); }
+.caption {
+  position: absolute;
+  right: 4.3%;
+  bottom: 4.6%;
+  text-align: right;
+  color: #fffaee;
+  text-shadow: 0 0 15px #95abd0, 0 1px 5px #152038;
+  pointer-events: none;
+  animation: arrive .8s cubic-bezier(.16, 1, .3, 1) both;
+}
+.caption h1 { margin: 0; font: 400 clamp(44px, 5.8vw, 115px)/.94 var(--script); }
+.caption p { margin: 10px 0 0; color: #c3cfe1; font: 10px/1.4 Georgia, 'Songti SC', SimSun, serif; letter-spacing: .48em; }
+.tools { display: flex; flex-wrap: wrap; gap: .45rem; position: absolute; top: clamp(.65rem, 2.8vh, 1.75rem); right: clamp(.65rem, 3vw, 2.1rem); }
+.tools button { padding: .4rem .8rem; min-height: 44px; color: var(--ink); background: #0a202bcc; border: 1px solid var(--line); border-radius: 2rem; font: inherit; font-size: .85rem; backdrop-filter: blur(9px); cursor: pointer; transition: border-color .25s ease-out, color .25s ease-out; }
+.tools button:hover, .tools button[aria-pressed='true'] { color: var(--gold); border-color: #f5d69c82; }
+.tools button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@keyframes arrive { from { opacity: 0; translate: 0 .6rem; } }
+
+@media (max-width: 680px) {
+  .caption { inset: auto .75rem 5.2%; text-align: center; }
+  .caption h1 { font-size: clamp(2rem, 11vw, 3.75rem); }
+  .caption p { margin: 7px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caption { animation: none; }
+  .tools button { transition: none; }
+}

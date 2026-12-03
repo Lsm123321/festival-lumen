@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENTIENCE — Countdown Lock Screen</title>
+    <link rel="icon" href="data:," />
+
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/boot.css" />
+    <link rel="stylesheet" href="css/interlude.css" />
+    <style>
+        #boot_gate_btn span { display: block; }
+        #boot_gate_btn:disabled { cursor: wait; }
+        #managed_title, #managed_subtitle, #countdown_head, #countdown_foot {
+            max-width: min(90vw, 48rem);
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+        #managed_title { margin: 0 0 .4rem; font-size: clamp(1.25rem, 3.2vh, 2rem); }
+        #managed_subtitle { margin: 0 0 1.1rem; color: var(--accent-dim); white-space: pre-line; font-size: .9rem; }
+        @media (max-width: 720px) {
+            #countdown_grid { gap: min(1.6vh, 2vw); }
+            .cd_cell { min-width: 0; }
+            .cd_num { font-size: clamp(1.45rem, min(7vh, 10vw), 3.2rem); }
+            .cd_sep { font-size: clamp(1.4rem, min(6vh, 7vw), 2.7rem); }
+            .cd_lab { letter-spacing: 0; }
+        }
+    </style>
+</head>
+<body class="solidBackground">
+
+    <section id="boot_gate">
+        <button id="boot_gate_btn" type="button" disabled>
+            <span class="gate_line">[ INITIATE BOOT SEQUENCE ]</span>
+            <span class="gate_hint" role="status">CHECKING SESSION...</span>
+        </button>
+    </section>
+
+    <section id="boot_screen"></section>
+
+    <canvas id="rain_canvas" aria-hidden="true"></canvas>
+
+    <section id="countdown_section" aria-label="Countdown">
+        <h1 id="managed_title" hidden></h1>
+        <p id="managed_subtitle" hidden></p>
+        <p id="countdown_head">LOCKED UNTIL <b>DEC 05 2026 // 00:00</b></p>
+        <div id="countdown_grid">
+            <div class="cd_cell"><span class="cd_num" id="cd_d">00</span><span class="cd_lab">DAYS</span></div>
+            <div class="cd_sep">:</div>
+            <div class="cd_cell"><span class="cd_num" id="cd_h">00</span><span class="cd_lab">HOURS</span></div>
+            <div class="cd_sep">:</div>
+            <div class="cd_cell"><span class="cd_num" id="cd_m">00</span><span class="cd_lab">MIN</span></div>
+            <div class="cd_sep">:</div>
+            <div class="cd_cell"><span class="cd_num" id="cd_s">00</span><span class="cd_lab">SEC</span></div>
+        </div>
+        <p id="countdown_foot" role="status">SYSTEM LOCKED // SENTIENCE ONLINE</p>
+        <button id="opening_retry" type="button" hidden>[ RETRY CONFIRMATION ]</button>
+    </section>
+
+    <div id="crt_flash"></div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

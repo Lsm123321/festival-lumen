@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SENTIENCE | Access Terminal</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/gate.css">
+  <script type="module" src="/gate.mjs"></script>
+</head>
+<body class="gate-page">
+  <main class="terminal" aria-labelledby="gate-title">
+    <header class="terminal-bar">
+      <span class="signal">SENTIENCE / 01</span>
+      <span>ACCESS TERMINAL</span>
+    </header>
+    <div class="terminal-body">
+      <p class="eyebrow">01 / AUTHENTICATION</p>
+      <h1 id="gate-title">SENTIENCE</h1>
+      <form id="login-form" method="post">
+        <fieldset class="role-select">
+          <legend>Access mode</legend>
+          <label><input type="radio" name="role" value="guest" checked><span>Guest</span></label>
+          <label><input type="radio" name="role" value="admin"><span>Administrator</span></label>
+        </fieldset>
+        <label class="field">Username <input name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+        <label class="field">Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary connect" type="submit" disabled>Authenticate <span aria-hidden="true">&gt;_</span></button>
+      </form>
+      <p class="status gate-status" id="gate-status" role="status">Checking session...</p>
+      <noscript>JavaScript is required to sign in.</noscript>
+    </div>
+  </main>
+  <audio id="access-audio" src="/sentience-countdown/assets/audio/granted.wav" preload="auto" hidden></audio>
+</body>
+</html>
