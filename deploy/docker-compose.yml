@@ -6,6 +6,7 @@ services:
     working_dir: /app
     command: node server.mjs
     environment:
+      LUMEN_HOST: "0.0.0.0"
       LUMEN_PORT: "4196"
       LUMEN_ORIGIN: "https://festival.laozu.us.ci"
       LUMEN_DATA_DIR: "/data"

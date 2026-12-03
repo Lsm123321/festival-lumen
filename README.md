@@ -24,6 +24,7 @@ docker network create lumen_net
 docker run -d --name lumen-festival --restart unless-stopped \
   --network lumen_net \
   -p 127.0.0.1:4197:4196 \
+  -e LUMEN_HOST=0.0.0.0 \
   -e LUMEN_PORT=4196 \
   -e LUMEN_ORIGIN=https://festival.example.com \
   -e LUMEN_DATA_DIR=/data \
