@@ -125,9 +125,11 @@ section > h3.title:first-child::after {
     justify-content: center;
 }
 #boot_gate_btn {
-    background: transparent;
-    border: 0.18vh solid var(--accent-dim);
-    color: var(--accent);
+    /* 波浪背景较亮，按钮加深色衬底并提高文字亮度，保证远距离也看得清。 */
+    background: rgba(3, 10, 12, 0.82);
+    backdrop-filter: blur(0.6vh);
+    border: 0.18vh solid rgba(var(--color_r), var(--color_g), var(--color_b), 0.85);
+    color: #f2fbfb;
     font-family: var(--font_main);
     font-size: 2.2vh;
     letter-spacing: 0.4vh;
@@ -138,10 +140,11 @@ section > h3.title:first-child::after {
     animation: gateBreath 2.4s ease-in-out infinite;
     transition: background .3s ease, box-shadow .3s ease;
     text-align: center;
+    text-shadow: 0 0.15vh 0.4vh rgba(0, 0, 0, 0.9);
 }
 #boot_gate_btn:hover {
-    background: var(--accent-faint);
-    box-shadow: 0 0 3vh var(--accent-faint);
+    background: rgba(8, 24, 26, 0.9);
+    box-shadow: 0 0 3vh rgba(var(--color_r), var(--color_g), var(--color_b), 0.35);
 }
 #boot_gate_btn p { margin: 0; }
 #boot_gate_btn .gate_hint {
@@ -149,7 +152,9 @@ section > h3.title:first-child::after {
     font-family: var(--font_mono);
     font-size: 1.1vh;
     letter-spacing: 0.2vh;
-    opacity: 0.5;
+    color: rgba(var(--color_r), var(--color_g), var(--color_b), 0.92);
+    opacity: 1;
+    text-shadow: 0 0.12vh 0.3vh rgba(0, 0, 0, 0.95);
 }
 @keyframes gateBreath {
     0%, 100% { opacity: 1; }

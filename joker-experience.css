@@ -1,9 +1,9 @@
 :root {
   color-scheme: dark;
-  --night: #071721;
-  --ink: #f0f8f3;
-  --gold: #f5d69c;
-  --line: #d1e8df40;
+  --night: #08050f;
+  --ink: #f6efff;
+  --gold: #e9c58c;
+  --line: #cfc2e840;
   --script: 'Edwardian Script ITC', 'Kunstler Script', 'Snell Roundhand', 'Apple Chancery', 'URW Chancery L', 'Segoe Script', cursive;
   --body: 'Source Sans 3', 'Microsoft YaHei', sans-serif;
 }
@@ -11,7 +11,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); background: var(--night); font: 1rem/1.5 var(--body); }
 .winter-scene { position: relative; isolation: isolate; min-height: 24rem; height: 100vh; height: 100dvh; overflow: hidden; }
-#winter-tree { position: absolute; inset: 0; display: block; width: 100%; height: 100%; background: radial-gradient(ellipse at 58% 38%, #224c55, var(--night) 74%); }
+#winter-tree { position: absolute; inset: 0; display: block; width: 100%; height: 100%; background: radial-gradient(ellipse at 58% 38%, #3a2947, var(--night) 74%); }
 .caption {
   position: absolute;
   right: 4.3%;

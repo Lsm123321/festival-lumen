@@ -17,6 +17,9 @@ section#boot_screen {
     display: flex;
     align-items: flex-end;      /* 日志从左下角"长"出来 */
     justify-content: flex-start;
+    /* 波浪背景上的日志需要高亮字与描边，避免对比不足。 */
+    color: #eefaf8;
+    text-shadow: 0 0 0.45vh #000, 0 0.1vh 0.2vh #000;
 }
 
 /* 标题屏阶段：居中显示 logo（列向排布：主标题 + 副标题） */

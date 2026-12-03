@@ -364,7 +364,7 @@ export async function createApp({ origin, dataDir = path.join(homedir(), '.lumen
         if (route.startsWith('/api/')) return await api(req, res, route, ip, account, token);
         if (!['GET', 'HEAD'].includes(req.method)) fault(405, '方法不支持');
         if (['/login', '/gate.html'].includes(route)) return serve(req, res, 'gate.html');
-        if (['/gate.css', '/gate.mjs', '/admin.css', '/admin.mjs', '/sentience-countdown/assets/fonts/united_sans_medium.woff2', '/sentience-countdown/assets/fonts/fira_mono.woff2'].includes(route) || route === '/sentience-countdown/assets/audio/granted.wav') return serve(req, res, route.slice(1));
+        if (['/gate.css', '/gate.mjs', '/sentience-countdown/js/pattern-waves.js', '/admin.css', '/admin.mjs', '/sentience-countdown/assets/fonts/united_sans_medium.woff2', '/sentience-countdown/assets/fonts/fira_mono.woff2'].includes(route) || route === '/sentience-countdown/assets/audio/granted.wav') return serve(req, res, route.slice(1));
         if (!account) {
           if (route === '/' || route === '/index.html' || route === '/manage') return redirect(res, '/login');
           fault(401, '请先验证身份');

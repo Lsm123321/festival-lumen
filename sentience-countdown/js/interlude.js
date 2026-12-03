@@ -134,6 +134,8 @@ function startRain() {
 /* ---------- ⑤ 倒计时锁定屏 ---------- */
 function showCountdown(rain, audio) {
     rain.dim();
+    // 数字倒计时阶段恢复原有背景，启动终端阶段的波浪背景淡出。
+    document.body.classList.add("countdown-mode");
     document.getElementById("countdown_section").classList.add("shown");
     audio.info.play();       // 系统提示音：锁定界面浮现
 }

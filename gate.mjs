@@ -5,6 +5,20 @@ const tone = document.querySelector('#access-audio');
 const destinations = { guest: '/', admin: '/manage' };
 const nextPage = role => Object.hasOwn(destinations, role) ? destinations[role] : null;
 
+// 登录页背景：PatternWaves 以原配置铺满，失败时保留原终端背景。
+function mountBackground() {
+  const host = document.querySelector('#pattern-waves');
+  if (!host) return;
+  import('/sentience-countdown/js/pattern-waves.js').then(({ createPatternWaves }) => {
+    const waves = createPatternWaves(host, {
+      preset: 'silk', color: '#ffffff', backgroundColor: '#000000',
+      fade: 'edges', interactive: true, cursorSize: 50, cursorStrength: 0.6,
+    });
+    if (!waves) host.remove();
+  }).catch(() => host.remove());
+}
+mountBackground();
+
 function announce(message, state = '') {
   status.textContent = message;
   status.dataset.state = state;

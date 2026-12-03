@@ -4,6 +4,23 @@
    ============================================================ */
 
 /* ---------- 层级底座（body::after 扫描线永远在最上） ---------- */
+#pattern-waves {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity .9s ease;
+}
+/* 倒计时数字页保持原有背景，只在启动终端阶段展示波浪。 */
+body.countdown-mode #pattern-waves { opacity: 0; }
+/* 终端日志滚动时压暗波浪，保证命令行文字可读。 */
+body:has(#boot_screen:not(:empty)) #pattern-waves { opacity: .48; }
+/* 日志区加一层从左到右渐隐的深色衬底，白点不再压住文字。 */
+body:has(#boot_screen:not(:empty)) #boot_screen {
+    background: linear-gradient(90deg, rgba(2, 7, 9, .88) 0%, rgba(2, 7, 9, .72) 46%, rgba(2, 7, 9, 0) 78%);
+}
+#pattern-waves canvas { display: block; width: 100%; height: 100%; }
 #rain_canvas {
     position: fixed;
     inset: 0;
